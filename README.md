@@ -1,5 +1,7 @@
 # Smoker Expansion (beta)
 
+## ⬇️ [Download Smoke](https://github.com/EnzoCcultisme/smoker-expansion/raw/main/download/hood_joints.zip) · [Download Grow & Sell](https://github.com/EnzoCcultisme/smoker-expansion/raw/main/download/hood_weed.zip)
+
 Two mods for **HOOD**, made for [HOOD Mod Loader](https://github.com/Imaakaw/HOOD-Mod-Loader) by Imaakaw.
 
 | Mod | Zip | What it adds |
@@ -11,7 +13,7 @@ Tested on HOOD 0.14.34 with HOOD Mod Loader 0.9.9.
 
 ## Install
 1. Install HOOD Mod Loader (latest release from Imaakaw's GitHub).
-2. Download `hood_joints.zip` and `hood_weed.zip` from the [Releases](../../releases) page.
+2. Download **[hood_joints.zip](https://github.com/EnzoCcultisme/smoker-expansion/raw/main/download/hood_joints.zip)** and **[hood_weed.zip](https://github.com/EnzoCcultisme/smoker-expansion/raw/main/download/hood_weed.zip)** (also in the `download` folder).
 3. Put both zips in `HOOD\mods` **without unzipping them**.
 4. Launch the game. Both mods show up in the MODS menu.
 
