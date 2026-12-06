@@ -39,6 +39,14 @@ To empty a full bag back into a container, hold it and left-click the container.
 **Not tested yet.** Every player needs the exact same version of both zips (the loader compares mods when you join). Please report what works and what doesn't in the Issues.
 
 ## Grow & Sell in short
+
+> [!IMPORTANT]
+> The selling price of weed has dropped significantly, you should produce better-quality products and take good care of your client if you want to make as much money as before.
+
+1. **Get a container**: buy a **Jar** (15 g) from the Gardener, or craft a **Large Bag** (50 g) at the workbench.
+2. **Put your dried buds in it**: hold the dried buds and **left-click** the Jar / Large Bag (or press **E** on it and drop them in). One strain per container.
+3. **Get Empty Bags**: from the Gardener, or craft them at the workbench (2 plastic shards).
+4. **Fill**: hold an **Empty Bag** and **left-click** the Jar / Large Bag. It takes **5 dried buds** and the full bag goes into your pockets.
 - **Strains**: Amnesia (base), Mac 1 and Purple Cream. Amnesia is available from the start; unlock Mac 1 and Purple Cream in the GROWING column of the perks planner. Seeds at the gardener.
 - **Storage**: Empty Bag (5 g), Jar (15 g), Large Bag (50 g). Jars and large bags can be placed and filled. One strain per container.
 - **Bangs**: Bang, Bubble Bang (6 g, 4 min effect) and Large Bang (10 g, 8 min effect), sold at the pawn shop. Hold E to take a hit.
