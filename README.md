@@ -30,7 +30,6 @@ Always close the game before adding, replacing or removing the zips.
 To empty a full bag back into a container, hold it and left-click the container.
 
 ## Before you play
-- **Back up your save** (`%APPDATA%\Godot\app_userdata\HOOD\saves`).
 - The game's packaging table is disabled (bags are filled from jars and large bags). Anything left in it is lost.
 - The game's phone clients and Castel's bulk orders are replaced by the new client system.
 - If you remove the mods later, their items (new strains, bags, jars, bangs, joints) disappear from your save.
