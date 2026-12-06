@@ -17,6 +17,19 @@ Tested on HOOD 0.14.34 with HOOD Mod Loader 0.9.9.
 
 Always close the game before adding, replacing or removing the zips.
 
+## 🛍️ How to fill a bag (read this!)
+
+> [!IMPORTANT]
+> The game's packaging table is **disabled**. Bags are now filled from a **Jar** or a **Large Bag** placed in your home.
+
+1. **Get a container**: buy a **Jar** (15 g) from the Gardener, or craft a **Large Bag** (50 g) at the workbench.
+2. **Place it**: open build mode, pick it under INVENTORY and click to place it.
+3. **Put your dried buds in it**: hold the dried buds and **left-click** the Jar / Large Bag (or press **E** on it and drop them in). One strain per container.
+4. **Get Empty Bags**: from the Gardener, or craft them at the workbench (2 plastic shards).
+5. **Fill**: hold an **Empty Bag** and **left-click** the Jar / Large Bag. It takes **5 dried buds** and the full bag goes into your pockets.
+
+To empty a full bag back into a container, hold it and left-click the container.
+
 ## Before you play
 - **Back up your save** (`%APPDATA%\Godot\app_userdata\HOOD\saves`).
 - The game's packaging table is disabled (bags are filled from jars and large bags). Anything left in it is lost.
