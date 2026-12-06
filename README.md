@@ -1,7 +1,5 @@
 # Smoker Expansion (beta)
 
-## ⬇️ [Download Smoke](https://github.com/EnzoCcultisme/smoker-expansion/raw/main/download/hood_joints.zip) · [Download Grow & Sell](https://github.com/EnzoCcultisme/smoker-expansion/raw/main/download/hood_weed.zip)
-
 Two mods for **HOOD**, made for [HOOD Mod Loader](https://github.com/Imaakaw/HOOD-Mod-Loader) by Imaakaw.
 
 | Mod | Zip | What it adds |
