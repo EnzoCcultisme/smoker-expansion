@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/UI/Item_Icons/pack_of_cigarettes.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"joint_purple"
+display_name = "Purple Cream Joint"
+description = "Hand-rolled Purple Cream, the strongest. Click to light it: it stays in your mouth for 30 s. Regenerates health, boosts speed and jump, but your head spins really hard."
+category = 3
+max_stack = 1
+sell_value = 200
+illegal = true
+icon = ExtResource("2_icon")
+tint = Color(0.55, 0.42, 0.6, 1)
+icon_shape = 4
+mesh_kind = 2
+mesh_size = Vector3(0.012, 0.012, 0.09)
+use_action = 6

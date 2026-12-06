@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/recipe_data.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"hw_bag"
+display_name = "Empty Bag"
+description = "Small bag for 5g. Fill it from a jar or a large bag (left click)."
+input_a_id = &"plastic_shard"
+input_a_count = 2
+output_id = &"canabis_jar_empty"
+output_count = 1
+craft_time = 4.0
+station = &"crafting_table"

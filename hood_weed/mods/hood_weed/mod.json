@@ -1,0 +1,12 @@
+{
+  "id": "hood_weed",
+  "name": "Smoker Expansion : Grow & Sell",
+  "version": "1.0.0",
+  "author": "enzo",
+  "description": "New strains (Amnesia, Mac 1, Purple Cream), bags, jars, large bags and bangs, plus a new weed economy: recruit clients with joints, loyalty, daily orders. Requires Smoker Expansion : Smoke.",
+  "entry": "mod_main.gd",
+  "priority": 10,
+  "dependencies": ["hood_joints"],
+  "permissions": [],
+  "patches": []
+}

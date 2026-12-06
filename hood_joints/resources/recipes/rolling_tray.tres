@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/recipe_data.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"rolling_tray"
+display_name = "Rolling Tray"
+description = "Roll joints from your dried buds."
+input_a_id = &"plastic_shard"
+input_a_count = 3
+input_b_id = &"metal_scrap"
+input_b_count = 1
+output_id = &"rolling_tray"
+output_count = 1
+craft_time = 3.0
+station = &"crafting_table"

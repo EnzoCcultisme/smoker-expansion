@@ -1,0 +1,12 @@
+{
+  "id": "hood_joints",
+  "name": "Smoker Expansion : Smoke",
+  "version": "1.0.0",
+  "author": "enzo",
+  "description": "Rolling tray and joints (Amnesia, Mac 1, Purple Cream) with their own effects.",
+  "entry": "mod_main.gd",
+  "priority": 0,
+  "dependencies": [],
+  "permissions": [],
+  "patches": []
+}

@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/crafting_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://scripts/gameplay/interactable.gd" id="2_inter"]
+[ext_resource type="Script" path="res://mods/hood_joints/model_slot.gd" id="3_model"]
+
+[sub_resource type="BoxShape3D" id="Box_body"]
+size = Vector3(0.42, 0.08, 0.32)
+
+[sub_resource type="BoxShape3D" id="Box_use"]
+size = Vector3(0.6, 0.4, 0.5)
+
+[node name="RollingTray" type="StaticBody3D"]
+script = ExtResource("1_table")
+station_id = &"rolling_tray"
+refund_item_id = &"rolling_tray"
+station_label = "Rolling Tray"
+surface_y = 0.05
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+shape = SubResource("Box_body")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("3_model")
+glb_name = "rolling_tray.glb"
+placeholder = &"tray"
+
+[node name="Interactable" type="Area3D" parent="."]
+script = ExtResource("2_inter")
+display_name = "Rolling Tray"
+verb = "Roll"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("Box_use")

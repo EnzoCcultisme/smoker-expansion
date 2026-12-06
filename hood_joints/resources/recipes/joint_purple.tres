@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/recipe_data.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"joint_purple"
+display_name = "Purple Cream Joint"
+description = "2 dried Purple Cream buds make 1 joint."
+input_a_id = &"canabis_dry_purple"
+input_a_count = 2
+output_id = &"joint_purple"
+output_count = 1
+craft_time = 5.0
+station = &"rolling_tray"

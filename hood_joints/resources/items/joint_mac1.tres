@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/UI/Item_Icons/pack_of_cigarettes.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"joint_mac1"
+display_name = "Mac 1 Joint"
+description = "Hand-rolled Mac 1. Click to light it: it stays in your mouth for 30 s, even with a weapon out. Regenerates health and boosts speed, but your head spins hard."
+category = 3
+max_stack = 1
+sell_value = 120
+illegal = true
+icon = ExtResource("2_icon")
+tint = Color(0.45, 0.43, 0.4, 1)
+icon_shape = 4
+mesh_kind = 2
+mesh_size = Vector3(0.012, 0.012, 0.09)
+use_action = 6

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/recipe_data.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"hw_largebag"
+display_name = "Large Weed Bag"
+description = "Big sealed bag for 50g of dried buds. Place it to store them."
+input_a_id = &"plastic_shard"
+input_a_count = 4
+output_id = &"hw_largebag_empty"
+output_count = 1
+craft_time = 4.0
+station = &"crafting_table"
