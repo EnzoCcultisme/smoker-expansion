@@ -11,7 +11,7 @@ Tested on HOOD 0.14.34 with HOOD Mod Loader 0.9.9.
 
 ## Install
 1. Install HOOD Mod Loader (latest release from Imaakaw's GitHub).
-2. Download **[hood_joints.zip](https://github.com/EnzoCcultisme/smoker-expansion/raw/main/download/hood_joints.zip)** and **[hood_weed.zip](https://github.com/EnzoCcultisme/smoker-expansion/raw/main/download/hood_weed.zip)** (also in the `download` folder).
+2. Download **[hood_joints.zip](https://github.com/EnzoCcultisme/smoker-expansion/releases/download/v1.0.0-beta/hood_joints.zip)** and **[hood_weed.zip](https://github.com/EnzoCcultisme/smoker-expansion/releases/download/v1.0.0-beta/hood_weed.zip)**, or from the [Releases](https://github.com/EnzoCcultisme/smoker-expansion/releases) page.
 3. Put both zips in `HOOD\mods` **without unzipping them**.
 4. Launch the game. Both mods show up in the MODS menu.
 
