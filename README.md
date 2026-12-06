@@ -41,7 +41,7 @@ python tools/make_zip.py hood_weed hood_weed.zip
 ```
 
 ## Credits
-Mods, models and textures by enzo.
+Mods, models and textures by Enzo Jacquemmoz
 
 ## License
 [MIT](LICENSE): free to use, modify and share, as long as the license and credit are kept.
