@@ -4,6 +4,7 @@
 ## Clés = phrases exactes du jeu (localization/*.po du HOOD.pck), anglais = texte source.
 
 const EMPTY_BAG_DESC := "Empty bag. Hold it and left-click a placed Jar or Large Bag to fill it with 5g of buds."
+const FULL_BAG_DESC := "A 5g bag of dried buds, ready to sell to your phone clients. Hold it and left-click a placed Jar or Large Bag to empty it back."
 const STREET_BAG_DESC := "Amnesia street bag from your supplier. Sell it to people on the street. Phone buyers won't take it. Police seize it."
 
 const KEYS := [
@@ -28,6 +29,7 @@ const KEYS := [
 	"Grow and jar your first batch.",
 	"Jars for deals",
 	"Amnesia street bag from your supplier. Sell it to people on the street. Phone buyers won't take it. Police seize it.",
+	"A 5g bag of dried buds, ready to sell to your phone clients. Hold it and left-click a placed Jar or Large Bag to empty it back.",
 ]
 
 const TEXT := {
@@ -53,6 +55,7 @@ const TEXT := {
 		"Grow and bag your first batch.",
 		"Bags for deals",
 		null,
+		null,
 	],
 	"fr": [
 		"Procure-toi un « Jar »",
@@ -76,6 +79,7 @@ const TEXT := {
 		"Cultive et mets en sachet ta première récolte.",
 		"Des sachets à vendre",
 		"Sachet d'Amnesia de rue, donné par ton fournisseur. Vends-le aux passants. Les acheteurs du téléphone n'en veulent pas. La police le saisit.",
+		"Sachet de 5 g de têtes séchées, prêt à vendre à tes clients du téléphone. Prends-le en main et fais clic gauche sur un Jar ou un Large Bag posé pour le vider dedans.",
 	],
 	"de": [
 		"Besorg dir ein „Jar“",
@@ -99,6 +103,7 @@ const TEXT := {
 		"Bau deine erste Ernte an und füll sie in Tütchen.",
 		"Tütchen für Deals",
 		"Straßentütchen Amnesia von deinem Lieferanten. Verkauf es an Passanten. Käufer übers Handy nehmen es nicht. Die Polizei beschlagnahmt es.",
+		"Ein 5-g-Tütchen getrockneter Blüten, bereit für deine Handy-Kunden. Nimm es in die Hand und klick mit links auf ein aufgestelltes Jar oder einen Large Bag, um es zurückzufüllen.",
 	],
 	"es": [
 		"Consigue un «Jar»",
@@ -122,6 +127,7 @@ const TEXT := {
 		"Cultiva y embolsa tu primera cosecha.",
 		"Bolsitas para vender",
 		"Bolsita callejera de Amnesia de tu proveedor. Véndela a la gente en la calle. Los compradores del móvil no la quieren. La policía la confisca.",
+		"Bolsita de 5 g de cogollos secos, lista para vender a tus clientes del móvil. Cógela y haz clic izquierdo en un Jar o un Large Bag colocado para vaciarla dentro.",
 	],
 	"it": [
 		"Procurati un «Jar»",
@@ -145,6 +151,7 @@ const TEXT := {
 		"Coltiva e imbusta il tuo primo raccolto.",
 		"Bustine da vendere",
 		"Bustina da strada di Amnesia del tuo fornitore. Vendila ai passanti. I compratori del telefono non la vogliono. La polizia la sequestra.",
+		"Bustina da 5 g di cime essiccate, pronta da vendere ai tuoi clienti del telefono. Prendila in mano e fai clic sinistro su un Jar o un Large Bag posato per svuotarla dentro.",
 	],
 	"pt_BR": [
 		"Arranje um \"Jar\"",
@@ -168,6 +175,7 @@ const TEXT := {
 		"Plante e ensaque sua primeira colheita.",
 		"Saquinhos pra vender",
 		"Saquinho de rua de Amnesia do seu fornecedor. Venda pro pessoal na rua. Os compradores do celular não aceitam. A polícia apreende.",
+		"Saquinho de 5 g de buds secos, pronto pra vender aos seus clientes do celular. Segure e clique com o botão esquerdo num Jar ou Large Bag colocado pra esvaziar dentro.",
 	],
 	"ru": [
 		"Достать «Jar»",
@@ -191,6 +199,7 @@ const TEXT := {
 		"Вырасти и расфасуй первый урожай.",
 		"Пакетики на продажу",
 		"Уличный пакетик Amnesia от поставщика. Продавай прохожим. Покупатели по телефону его не берут. Полиция изымает.",
+		"Пакетик с 5 г сушёных шишек, готов к продаже клиентам по телефону. Возьми его в руку и нажми ЛКМ по поставленному Jar или Large Bag, чтобы высыпать обратно.",
 	],
 	"tr": [
 		"Bir \"Jar\" edin",
@@ -214,6 +223,7 @@ const TEXT := {
 		"İlk mahsulünü yetiştir ve poşetle.",
 		"Satış için poşetler",
 		"Tedarikçinden sokak poşeti Amnesia. Sokaktaki insanlara sat. Telefondaki alıcılar bunu almaz. Polis el koyar.",
+		"5 g kurutulmuş tomurcuk içeren poşet, telefondaki müşterilerine satmaya hazır. Eline al ve yere konmuş bir Jar ya da Large Bag'e sol tıkla, içine boşalt.",
 	],
 	"ja": [
 		"「Jar」を手に入れる",
@@ -237,6 +247,7 @@ const TEXT := {
 		"最初の収穫を育てて袋に詰める。",
 		"取引用の袋",
 		"仕入れ先から渡された路上用のAmnesia袋。通りの人に売る。電話の買い手は受け取らない。警察に押収される。",
+		"乾燥させた花穂5gの袋。電話の客にそのまま売れる。手に持って、置いてあるJarかLarge Bagを左クリックすると中に戻せる。",
 	],
 	"ko": [
 		"'Jar' 구하기",
@@ -260,6 +271,7 @@ const TEXT := {
 		"첫 수확물을 키워서 봉지에 담아.",
 		"거래용 봉지",
 		"공급책이 준 길거리용 Amnesia 봉지. 길거리 사람들에게 판다. 폰 구매자는 받지 않는다. 경찰이 압수한다.",
+		"말린 꽃봉오리 5g이 든 봉지. 폰 손님에게 바로 팔 수 있다. 손에 들고 놓여 있는 Jar나 Large Bag을 좌클릭하면 다시 비울 수 있다.",
 	],
 	"zh_CN": [
 		"弄一个“Jar”",
@@ -283,6 +295,7 @@ const TEXT := {
 		"种出第一批货并装袋。",
 		"用来交易的袋装货",
 		"供货人给的街头Amnesia袋装货。卖给街上的路人。手机买家不收。警察会没收。",
+		"一袋5克的干花，可以直接卖给手机上的客户。拿在手上，左键点击已放置的Jar或Large Bag即可倒回去。",
 	],
 	"zh_TW": [
 		"弄一個「Jar」",
@@ -306,5 +319,30 @@ const TEXT := {
 		"種出第一批貨並裝袋。",
 		"用來交易的袋裝貨",
 		"供貨人給的街頭Amnesia袋裝貨。賣給街上的路人。手機買家不收。警察會沒收。",
+		"一袋5克的乾花，可以直接賣給手機上的客戶。拿在手上，左鍵點擊已放置的Jar或Large Bag即可倒回去。",
+	],
+	"pl": [
+		"Zdobądź „Jar”",
+		"Mieszkanie Ogrodnika jest na dole, w kanałach. Pogadaj z nim, Przejrzyj ogród, weź „Jar” i zapłać. „Large Bag” z warsztatu też się nada. Ten, który już masz, się liczy.",
+		"Kup puste woreczki",
+		"Ta sama lada: „Empty Bag”. Pięć suszonych topów wypełnia jeden. Woreczki, które już masz, się liczą.",
+		"Postaw „Jar”",
+		"W domu: otwórz tryb budowania, wybierz „Jar” (albo „Large Bag”) w EKWIPUNKU i kliknij, żeby postawić.",
+		"Napełnij woreczek",
+		"Postaw „Jar” (Ogrodnik) albo „Large Bag” (warsztat) i włóż do środka suszone topy. Potem weź do ręki „Empty Bag” i kliknij lewym na Jar albo Large Bag: zabierze 5 topów i napełni woreczek.",
+		"Weź woreczek",
+		"Pełny woreczek trafia prosto do twoich kieszeni.",
+		"Telefon, WIADOMOŚCI, wybierz kupca, DEAL. Czeka na rogu przez 5 godzin. Przynieś woreczek.",
+		"Idź za znacznikiem Dobij targu, pogadaj z kupcem i daj mu woreczek. Nie przy glinach.",
+		"Pusty woreczek. Weź go do ręki i kliknij lewym na postawiony Jar albo Large Bag, żeby napełnić go 5 g topów.",
+		"Sprzedaj woreczek",
+		"Ludzie dobrze płacą za ten woreczek. Napisz do kupca z telefonu i idź się z nim spotkać. Trzymaj go w ukryciu, gliny go zabiorą.",
+		"Hoduj marihuanę, pakuj ją w woreczki, napisz do kupca w Wiadomościach i przekaż towar. Częstuj ludzi na ulicy jointem, żeby znaleźć więcej kupców.",
+		"Kasa za woreczek  ·  +szacunek",
+		"Napisz do kupca, spotkaj się z nim, przekaż woreczek.",
+		"Wyhoduj i zapakuj w woreczki pierwsze zbiory.",
+		"Woreczki na sprzedaż",
+		"Uliczny woreczek Amnesia od twojego dostawcy. Sprzedawaj go ludziom na ulicy. Kupcy z telefonu go nie wezmą. Policja go konfiskuje.",
+		"Woreczek z 5 g suszonych topów, gotowy na sprzedaż klientom z telefonu. Weź go do ręki i kliknij lewym na postawiony Jar albo Large Bag, żeby go tam wysypać.",
 	],
 }

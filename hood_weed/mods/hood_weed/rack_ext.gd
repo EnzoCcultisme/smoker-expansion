@@ -136,16 +136,25 @@ func server_collect(player: Player, index: int) -> void:
 	if not bool(slot.get("filled", false)) or not bool(slot.get("ready", false)):
 		return
 	var dry := Strains.dry_of(s)
-	var amount := Strains.dry_amount(s, randi_range(CanabisIds.DRY_YIELD_MIN, CanabisIds.DRY_YIELD_MAX))
-	var leftover := player.inventory.add(dry, amount)
-	if leftover == amount:
-		_hw_tell(player, "Inventory full.")
+	# comme le jeu (0.14.35) : ce qui ne rentre pas dans les poches reste sur le séchoir ('left')
+	var amount := int(slot.get("left", 0))
+	if amount <= 0:
+		amount = Strains.dry_amount(s, randi_range(CanabisIds.DRY_YIELD_MIN, CanabisIds.DRY_YIELD_MAX))
+	if player.inventory == null or (player.inventory.has_method(&"space_for") and int(player.inventory.call(&"space_for", dry, amount)) <= 0):
+		_hw_tell(player, "Pockets full.")
 		return
-	_slots[index] = {"filled": false, "ready": false, "dry_time": 0.0}
-	_hw_strains[index] = Strains.DEFAULT
-	call(&"_broadcast", "collect")
+	var leftover := player.inventory.add(dry, amount)
+	if leftover >= amount:
+		_hw_tell(player, "Pockets full.")
+		return
 	if leftover > 0:
-		WorldRuntime.spawn_pickup(dry, leftover, global_position + Vector3.UP * 0.8)
+		slot["left"] = leftover
+		_slots[index] = slot
+		_hw_tell(player, "Pockets full.")
+	else:
+		_slots[index] = {"filled": false, "ready": false, "dry_time": 0.0}
+		_hw_strains[index] = Strains.DEFAULT
+	call(&"_broadcast", "collect")
 	if QuestLog != null:
 		QuestLog.note_event(&"dry_collected")
 

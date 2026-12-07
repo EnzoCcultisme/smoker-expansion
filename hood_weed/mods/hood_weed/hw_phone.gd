@@ -6,6 +6,7 @@ extends "res://scripts/ui/phone_window.gd"
 const Strains := preload("res://mods/hood_weed/strains.gd")
 const Eco := preload("res://mods/hood_weed/eco.gd")
 const T := preload("res://mods/hood_weed/eco_text.gd")
+const Bulk := preload("res://mods/hood_weed/bulk.gd")
 
 const LOY_UP := Color(0.45, 0.9, 0.5)
 const LOY_DOWN := Color(0.95, 0.5, 0.4)
@@ -20,6 +21,13 @@ func _hw_row(id: StringName) -> Dictionary:
 		return {}
 	return d.call(&"hw_client", id)
 
+## Gros client (v2) : fiche ({} si ce n'en est pas un).
+func _hw_brow(id: StringName) -> Dictionary:
+	var d := _hw()
+	if d == null or not String(id).begins_with("hw_b_"):
+		return {}
+	return d.call(&"hw_bulk", id)
+
 ## Commande voulue aujourd'hui par le client affiché ({lines, n}).
 func _hw_want() -> Dictionary:
 	var d := _hw()
@@ -27,9 +35,9 @@ func _hw_want() -> Dictionary:
 		return {"lines": [], "n": 0}
 	return d.call(&"hw_want", _messages_client)
 
+## (v2, demande d'enzo : on accepte une commande sans l'avoir sur soi.)
 func _hw_has_order() -> bool:
-	var player := UIManager.local_player as Player
-	return player != null and Eco.has_order(player.inventory, _hw_want().get("lines", []))
+	return UIManager.local_player != null
 
 func _fill_messages() -> void:
 	if _hw() == null:
@@ -53,7 +61,7 @@ func _fill_messages() -> void:
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_messages_list.add_child(note)
 		return
-	if _messages_mode == &"dossier" and not _hw_row(_messages_client).is_empty():
+	if _messages_mode == &"dossier" and (not _hw_row(_messages_client).is_empty() or not _hw_brow(_messages_client).is_empty()):
 		_messages_list.add_child(_make_dossier(_messages_client))
 		return
 	_messages_mode = &"list"
@@ -71,12 +79,18 @@ func _messages_status_text() -> String:
 	if WeedDeals.has_deal():
 		return Eco.order_text(d.call(&"hw_deal_lines"), [T.STATUS_JAR, T.STATUS_ONE, T.STATUS_MANY, T.STATUS_MIX],
 			{"who": String(d.call(&"hw_deal_name")), "h": ceili(WeedDeals.hours_left())})
+	var bd: Dictionary = d.call(&"hw_bulk_deal")
+	if String(bd.get("state", "")) == "wait" and _messages_mode != &"dossier":
+		var b := _hw_brow(StringName(String(bd.get("client", ""))))
+		return Bulk.T_STATUS.format({"who": Bulk.first_name(b), "h": ceili(float(d.call(&"hw_bulk_hours_left")))})
 	if _messages_mode == &"dossier":
 		return "File."
 	return "Pick a contact."
 
 func _make_client_row(row: Dictionary) -> Control:
 	var id := StringName(row.get("id", &""))
+	if not _hw_brow(id).is_empty():
+		return _hw_bulk_row(row)
 	if _hw_row(id).is_empty():
 		return super._make_client_row(row)
 	var left := int(row.get("left", 0))
@@ -110,6 +124,8 @@ func _hw_tint_name(btn: Button, col: Color) -> void:
 	btn.add_theme_color_override("font_focus_color", col)
 
 func _make_dossier(id: StringName) -> Control:
+	if not _hw_brow(id).is_empty():
+		return _hw_bulk_dossier(id)
 	var c := _hw_row(id)
 	if c.is_empty():
 		return super._make_dossier(id)
@@ -204,6 +220,8 @@ func _hw_line(key: String, value: String, color: Color) -> Control:
 	return row
 
 func step_jars(step: int) -> bool:
+	if not _hw_brow(_messages_client).is_empty():
+		return false
 	if _hw_row(_messages_client).is_empty():
 		return super.step_jars(step)
 	if _messages_mode != &"dossier":
@@ -217,6 +235,9 @@ func step_jars(step: int) -> bool:
 	return true
 
 func _refresh_jar_picker() -> void:
+	if not _hw_brow(_messages_client).is_empty():
+		_hw_bulk_picker()
+		return
 	if _hw_row(_messages_client).is_empty():
 		super._refresh_jar_picker()
 		return
@@ -241,7 +262,10 @@ func _refresh_jar_picker() -> void:
 
 func _make_calling_card() -> Control:
 	var c := _hw_row(_messages_client)
-	if c.is_empty():
+	var bulk := _hw_brow(_messages_client)
+	if not bulk.is_empty():
+		c = {"first": Bulk.first_name(bulk)}
+	elif c.is_empty():
 		return super._make_calling_card()
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
@@ -260,15 +284,17 @@ func _make_calling_card() -> Control:
 
 ## Unités de la commande du jour si on a tout sur soi, sinon 0.
 func _local_jars() -> int:
+	if not _hw_brow(_messages_client).is_empty():
+		return 1
 	var c := _hw_row(_messages_client)
 	if c.is_empty():
 		return super._local_jars()
-	var player := UIManager.local_player as Player
-	if player == null or player.inventory == null:
-		return 0
-	return int(_hw_want().get("n", 1)) if _hw_has_order() else 0
+	# (v2 : plus besoin d'avoir la commande sur soi)
+	return int(_hw_want().get("n", 1))
 
 func _short_text(have: int) -> String:
+	if not _hw_brow(_messages_client).is_empty():
+		return ""
 	var c := _hw_row(_messages_client)
 	if c.is_empty():
 		return super._short_text(have)
@@ -286,7 +312,177 @@ func _commit_call() -> void:
 	_messages_jars = 1
 	if id == &"" or WeedDeals == null or WeedDeals.has_deal():
 		return
-	if have < jars:
+	if have < jars and _hw_brow(id).is_empty() and _hw_row(id).is_empty():
 		UIManager.toast(short, UIManager.ToastKind.WARN, 2.0)
 		return
 	WeedDeals.request_schedule(id, jars)
+
+# ---------- gros clients (v2) ----------
+
+func _hw_bulk_row(row: Dictionary) -> Control:
+	var id := StringName(row.get("id", &""))
+	var btn := _make_text_button(String(row.get("name", "")))
+	btn.name = "Client_%s" % String(id)
+	btn.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	btn.custom_minimum_size = Vector2(0, 54)
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	btn.add_theme_font_size_override("font_size", 18)
+	# gros client : nom en doré
+	_hw_tint_name(btn, Color(0.95, 0.78, 0.35))
+	btn.pressed.connect(_on_client_pressed.bind(id))
+	if int(row.get("left", 0)) <= 0:
+		btn.modulate = Color(1, 1, 1, 0.45)
+	btn.add_child(_hw_bulk_badge())
+	return btn
+
+## Petit badge doré « BULK QUANTITY » à droite de la ligne d'un gros client.
+func _hw_bulk_badge() -> Control:
+	var gold := Color(0.95, 0.78, 0.35)
+	var panel := PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(gold, 0.16)
+	sb.border_color = gold
+	sb.set_border_width_all(1)
+	sb.content_margin_left = 5.0
+	sb.content_margin_right = 5.0
+	sb.content_margin_top = 1.0
+	sb.content_margin_bottom = 1.0
+	panel.add_theme_stylebox_override("panel", sb)
+	var tag := _mono_label(Bulk.T_BADGE, 10, gold)
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	panel.add_child(tag)
+	panel.anchor_left = 1.0
+	panel.anchor_right = 1.0
+	panel.anchor_top = 0.5
+	panel.anchor_bottom = 0.5
+	panel.offset_left = -12.0
+	panel.offset_right = -12.0
+	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	return panel
+
+func _hw_bulk_dossier(id: StringName) -> Control:
+	var b := _hw_brow(id)
+	var d := _hw()
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var name_l := _mono_label(Bulk.full_name(b).to_upper(), 16, Color(0.95, 0.78, 0.35))
+	name_l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(name_l)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 14)
+	for st: StringName in Bulk.strains_of(b):
+		var l := _mono_label(Strains.label(st).to_upper(), 13, Strains.color_of(st))
+		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		row.add_child(l)
+	box.add_child(row)
+	var rule := ColorRect.new()
+	rule.color = OUTLINE
+	rule.custom_minimum_size = Vector2(0, 1)
+	box.add_child(rule)
+	_jar_count = null
+	_deal_price = null
+	_deal_per = null
+	var ready := d != null and bool(d.call(&"hw_bulk_ready", id))
+	if not ready:
+		var none := _mono_label(Bulk.T_NO_ORDER, 14, DIM)
+		none.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(_padded(none, 4, 8, 4, 4))
+		return box
+	var w: Dictionary = d.call(&"hw_bulk_want", id)
+	var order_box := VBoxContainer.new()
+	order_box.add_theme_constant_override("separation", 4)
+	var what := _mono_label(Bulk.T_WANTS.format({"what": Bulk.what_text(w)}), 16, FG)
+	what.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	what.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	order_box.add_child(what)
+	_deal_price = _mono_label(GameState.format_money(int(w.get("total", 0))), 22, FG)
+	_deal_price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	order_box.add_child(_deal_price)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", _phone_box(BG, Color(OUTLINE, 0.7)))
+	panel.add_child(_padded(order_box, 8, 8, 8, 8))
+	box.add_child(_padded(panel, 0, 10, 0, 0))
+	_deal_per = _mono_label("", 11, DIM)
+	box.add_child(_deal_per)
+	box.add_child(_make_deal_row())
+	for btn: Button in [_jar_minus, _jar_plus]:
+		if is_instance_valid(btn):
+			btn.visible = false
+	if is_instance_valid(_jar_count) and _jar_count.get_parent() is Control:
+		(_jar_count.get_parent() as Control).visible = false
+	_hw_bulk_picker()
+	return box
+
+func _hw_bulk_picker() -> void:
+	_messages_jars = 1
+	if is_instance_valid(_jar_count):
+		_jar_count.text = "1"
+		_jar_cap.text = "/1"
+		_jar_minus.disabled = true
+		_jar_plus.disabled = true
+
+
+# ---------- appels des gros clients (vraie sonnerie du téléphone) ----------
+
+const HW_RING := &"hw"
+var _hw_call_words := ""
+
+## Lance un appel entrant comme ceux du jeu. Faux si le téléphone sonne déjà
+## (l'appelant affiche alors une notification).
+func hw_incoming(caller: String, words: String) -> bool:
+	if not _can_ring() or _ring_left > 0.0 or _incoming_name == null:
+		return false
+	_ring_story = &""
+	_ring_shop = &""
+	_ring_kind = HW_RING
+	_hw_call_words = words
+	var secs := 20.0
+	if Turf != null:
+		secs = float(Turf.RING_SECONDS)
+	_start_ring(caller, secs)
+	return true
+
+func _on_answer() -> void:
+	if _ring_kind != HW_RING or _ring_story != &"":
+		super()
+		return
+	if _ring_left <= 0.0:
+		return
+	_ring_left = 0.0
+	_ring_kind = &""
+	_incoming_status.text = "Connected"
+	_call_type.start(_hw_call_words)
+	_incoming_body.text = ""
+	_incoming_buttons.visible = false
+	set_process(true)
+
+func _on_hang_up() -> void:
+	if _ring_kind == HW_RING:
+		_ring_kind = &""
+	super()
+
+func _tick_ring(delta: float) -> void:
+	if _ring_kind != HW_RING or _ring_story != &"":
+		super(delta)
+		return
+	_ring_left -= delta
+	_ring_beep -= delta
+	if _ring_beep <= 0.0:
+		_ring_beep = 1.6
+		Sfx.play_ui(&"phone_ring", -8.0)
+	if _ring_left > 0.0:
+		return
+	_ring_left = 0.0
+	_ring_kind = &""
+	UIManager.toast(Bulk.T_MISSED.format({"who": _incoming_name.text}),
+		UIManager.ToastKind.INFO, 2.6)
+	_end_ring()

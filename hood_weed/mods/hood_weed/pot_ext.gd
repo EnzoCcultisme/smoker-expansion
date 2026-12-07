@@ -208,6 +208,30 @@ func server_add_strain_seed(player: Player, s: StringName) -> void:
 	print("[hood_weed] ", Strains.label(s), " plantée, ", hours_per_stage, " h/stade")
 	call(&"_broadcast", "seed")
 
+# ---------- objet de test : plante au stade 4 (mod_main.TEST_GROW) ----------
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_test_grow() -> void:
+	if not _hw_server():
+		return
+	server_test_grow(_hw_sender())
+
+func server_test_grow(player: Player) -> void:
+	if player == null or player.inventory == null:
+		return
+	if not has_seed:
+		_hw_tell(player, "Plant a seed first.")
+		return
+	if stage >= CanabisIds.STAGE_MAX:
+		_hw_tell(player, "Already fully grown.")
+		return
+	if not player.inventory.remove(&"hw_test_grow", 1):
+		return
+	stage = CanabisIds.STAGE_MAX
+	stage_time = 0.0
+	_last_clock = (GameState.clock() if GameState != null else 0.0)
+	call(&"_broadcast", "grow")
+
 # ---------- récolte ----------
 
 func server_harvest(player: Player) -> void:
@@ -218,12 +242,14 @@ func server_harvest(player: Player) -> void:
 		return
 	var grown := Strains.grown_of(strain)
 	var plant := (_plant_point.global_position if _plant_point != null else global_position) + global_basis.y * 0.35
-	if player.inventory != null and player.inventory.add(grown, 1, {}, true) == 0:
-		player.call(&"server_item_fly", grown, plant)
-	else:
-		var at := global_position + global_basis.x * 0.45 + Vector3.UP * 0.2
-		WorldRuntime.spawn_pickup(grown, 1, at, Vector3.ZERO, -1, true)
+	# comme le jeu (0.14.35) : poches pleines = on ne récolte pas, la plante reste
+	if player.inventory == null or (player.inventory.has_method(&"space_for") and int(player.inventory.call(&"space_for", grown, 1)) < 1):
 		player.call(&"_toast_owner", "Pockets full.", UIManager.ToastKind.WARN)
+		return
+	if player.inventory.add(grown, 1, {}, true) > 0:
+		player.call(&"_toast_owner", "Pockets full.", UIManager.ToastKind.WARN)
+		return
+	player.call(&"server_item_fly", grown, plant)
 	QuestLog.note_event(&"weed_harvested")
 	print("[hood_weed] récolte ", Strains.label(strain))
 	has_seed = false

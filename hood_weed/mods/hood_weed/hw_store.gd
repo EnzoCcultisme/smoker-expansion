@@ -112,7 +112,7 @@ func _server_move(peer: int, from_container: bool, index: int) -> void:
 		return
 	super._server_move(peer, from_container, index)
 
-func _hw_put(peer: int, index: int) -> void:
+func _hw_put(peer: int, index: int, take: bool = false) -> void:
 	var player := _hw_player(peer)
 	if player == null or player.inventory == null:
 		return
@@ -125,6 +125,13 @@ func _hw_put(peer: int, index: int) -> void:
 	if id == &"" or count <= 0:
 		return
 	var room := Storage.cap(kind) - grams
+	# jar / large bag en main : transvasement (clic gauche = verser ici, clic droit = reprendre)
+	var held := Storage.parse(id)
+	if not held.is_empty() and (held["kind"] == &"jar" or held["kind"] == &"largebag"):
+		_hw_pour(player, peer, index, held, take)
+		return
+	if take and id != Storage.EMPTY_BAG:
+		return
 	if id == Storage.EMPTY_BAG:
 		# remplir un bag de 5 g avec le contenu
 		if grams < Storage.BAG_GRAMS:
@@ -170,20 +177,60 @@ func _hw_put(peer: int, index: int) -> void:
 
 # ---------- clic gauche avec l'objet en main (bag vide, bag plein, têtes séchées) ----------
 
-func request_hand_put(player: Node) -> void:
+func request_hand_put(player: Node, take: bool = false) -> void:
 	if _hw_server():
-		_hw_put(int(player.get(&"peer_id")), int(player.inventory.selected_index))
+		_hw_put(int(player.get(&"peer_id")), int(player.inventory.selected_index), take)
 	else:
-		rpc_hand_put.rpc_id(1)
+		rpc_hand_put.rpc_id(1, take)
 
 @rpc("any_peer", "call_remote", "reliable")
-func rpc_hand_put() -> void:
+func rpc_hand_put(take: bool = false) -> void:
 	if not _hw_server():
 		return
 	var peer := multiplayer.get_remote_sender_id()
 	var p := _hw_player(peer)
 	if p != null and p.inventory != null:
-		_hw_put(peer, int(p.inventory.selected_index))
+		_hw_put(peer, int(p.inventory.selected_index), take)
+
+func _hw_pour(player: Node, peer: int, index: int, held: Dictionary, take: bool) -> void:
+	var inv: Inventory = player.inventory
+	var hk: StringName = held["kind"]
+	var hs: StringName = held["strain"]
+	var hg := int(held["grams"])
+	var amount := 0
+	var s := &""
+	if take:
+		if grams <= 0:
+			_hw_reject(peer, "It's empty.")
+			return
+		if hg > 0 and hs != strain:
+			_hw_reject(peer, "That holds %s only." % Strains.label(hs))
+			return
+		amount = mini(Storage.cap(hk) - hg, grams)
+		if amount <= 0:
+			_hw_reject(peer, "It's already full.")
+			return
+		s = strain
+	else:
+		if hg <= 0:
+			return
+		if strain != &"" and grams > 0 and hs != strain:
+			_hw_reject(peer, "This holds %s only." % Strains.label(strain))
+			return
+		amount = mini(hg, Storage.cap(kind) - grams)
+		if amount <= 0:
+			_hw_reject(peer, "It's full.")
+			return
+		s = hs
+	if inv.take_from_slot(index, 1) != 1:
+		return
+	if take:
+		inventory.remove(Strains.dry_of(s), amount)
+		_hw_give(player, Storage.id_of(hk, s, hg + amount), 1)
+	else:
+		inventory.add(Strains.dry_of(s), amount)
+		_hw_give(player, Storage.id_of(hk, s, hg - amount), 1)
+	Sfx.play_at(&"craft_done", self, -10.0)
 
 func _hw_give(player: Node, id: StringName, n: int) -> void:
 	var left: int = player.inventory.add(id, n)

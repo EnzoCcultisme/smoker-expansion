@@ -206,6 +206,7 @@ func _dark_icon(tex: Texture2D, tint: Color) -> Texture2D:
 # ===================== CONTENANTS (jar, large bag) =====================
 
 const Storage := preload("res://mods/hood_weed/storage.gd")
+const SportsBag := preload("res://mods/hood_weed/sportsbag.gd")
 var _store_scenes := {}    # kind -> PackedScene du meuble posé
 var _store_models := {}    # kind -> PackedScene du modèle seul (sol / main)
 
@@ -269,13 +270,36 @@ func _register_storage() -> void:
 		n += 1
 	_apply_bag_models()
 	_reskin_street_bag()
+	# sac de sport 100 g (v2, gros clients) : copie du sac de billets, porté, pas d'inventaire
+	var sb := SportsBag.register(items, ItemDB._by_category)
+	_register_test_grow(items)
 	if Storage.TEST_SELL_DRY:
 		for id: StringName in [&"canabis_dry", &"canabis_dry_mac1", &"canabis_dry_purple"]:
 			var d := ItemDB.get_item(id)
 			if d != null:
 				d.buy_price = 1
 		print(TAG, "MODE TEST : têtes séchées vendues 1 $ chez le jardinier")
-	print(TAG, "contenants : ", n, " objets (jar ", Storage.cap(&"jar"), "g, large bag ", Storage.cap(&"largebag"), "g)")
+	print(TAG, "contenants : ", n, " objets (jar ", Storage.cap(&"jar"), "g, large bag ", Storage.cap(&"largebag"), "g), sacs de sport : ", sb)
+
+## Objet de test (demande d'enzo, 2026-12-07) : clic gauche sur un pot planté = stade 4.
+## Vendu 1 $ par le jardinier, seulement quand le mode test des gros clients est actif.
+const Bulk := preload("res://mods/hood_weed/bulk.gd")
+const TEST_GROW := &"hw_test_grow"
+
+func _register_test_grow(items: Dictionary) -> void:
+	if not Bulk.TEST:
+		return
+	var src := ItemDB.get_item(&"canabis_seed")
+	if src == null:
+		return
+	var it := src.duplicate() as ItemData
+	it.id = TEST_GROW
+	it.display_name = "Grow Booster (TEST)"
+	it.description = "Testing only. Left-click a planted pot: the plant jumps to its last stage."
+	it.buy_price = 1
+	it.sell_value = 0
+	it.illegal = false
+	items[String(TEST_GROW)] = it
 
 ## Bags de 5 g (bocaux du jeu renommés + Mac 1) : modèles et icônes d'enzo.
 const BAG_ITEMS := {
@@ -301,8 +325,7 @@ func _apply_bag_models() -> void:
 		var icon := Storage.icon_for(&"bag", s, g)
 		if icon != null:
 			it.icon = icon
-		if g == 0:
-			it.description = QuestText.EMPTY_BAG_DESC
+		it.description = QuestText.EMPTY_BAG_DESC if g == 0 else QuestText.FULL_BAG_DESC
 
 ## Vente de rue des missions (pochons « weed_pack » du fournisseur) : on garde les missions
 ## mais le pochon devient un sachet d'Amnesia (modèle et icône du bag). Objet séparé exprès :
@@ -465,6 +488,9 @@ func _extend_autoloads() -> void:
 			push_warning(TAG + "autoload non étendu (absent ou script inattendu) : " + String(row[0]))
 			continue
 		if _extend_with(n, String(row[2])):
+			# script remplacé après _ready : Godot n'active pas tout seul _input
+			if n.has_method(&"_input"):
+				n.set_process_input(true)
 			print(TAG, "autoload étendu : ", row[0])
 
 ## Recettes ajoutées à l'établi du jeu (celui de l'appart a une liste blanche).
@@ -732,13 +758,26 @@ func _input(event: InputEvent) -> void:
 			if InputMap.has_action(a) and event.is_action(a):
 				get_viewport().set_input_as_handled()
 				return
-	if not event.is_action_pressed(&"use_item") or event.is_echo():
+	# clic gauche = verser dans le jar / large bag posé ; clic droit = en reprendre
+	var take := event.is_action_pressed(&"alt_use_item")
+	if not (take or event.is_action_pressed(&"use_item")) or event.is_echo():
 		return
 	var p = _local_player()
 	if p == null or p.inventory == null:
 		return
-	if _hand_put_on_store(p):
+	if _hand_put_on_store(p, take):
 		get_viewport().set_input_as_handled()
+		return
+	if take:
+		return
+	if p.inventory.selected_item_id() == TEST_GROW and UIManager.gameplay_has_focus():
+		var tpot: Node = CanabisActions.pot_under(p)
+		if tpot != null and tpot.has_method(&"server_test_grow"):
+			get_viewport().set_input_as_handled()
+			if multiplayer.multiplayer_peer == null or multiplayer.is_server():
+				tpot.call(&"server_test_grow", p)
+			else:
+				tpot.rpc_id(1, &"rpc_test_grow")
 		return
 	var strain: StringName = Strains.by_seed(p.inventory.selected_item_id())
 	if strain == &"" or strain == Strains.DEFAULT:
@@ -759,20 +798,50 @@ func _input(event: InputEvent) -> void:
 		pot.rpc_id(1, &"rpc_add_strain_seed", strain)
 
 ## Clic gauche sur un jar / large bag posé avec un bag ou des têtes séchées en main.
-func _hand_put_on_store(p: Node) -> bool:
+func _hand_put_on_store(p: Node, take: bool = false) -> bool:
 	var id: StringName = p.inventory.selected_item_id()
-	if not Storage.accepts_in_hand(id) or not UIManager.gameplay_has_focus():
+	var held := Storage.parse(id)
+	var container: bool = not held.is_empty() and (held["kind"] == &"jar" or held["kind"] == &"largebag")
+	var ok: bool = (id == Storage.EMPTY_BAG or container) if take \
+		else (Storage.accepts_in_hand(id) or (container and int(held["grams"]) > 0))
+	if not ok or not UIManager.gameplay_has_focus():
 		return false
+	var store := _aimed_store(p)
+	if store == null:
+		return false
+	store.call(&"request_hand_put", p, take)
+	return true
+
+## Jar / large bag posé visé. Avec un objet posable en main (jar, large bag), le jeu coupe la
+## visée des objets : on cherche alors nous-mêmes le contenant dans l'axe de la caméra.
+func _aimed_store(p: Node) -> Node:
 	var inter: Variant = p.get(&"interaction")
-	if inter == null:
-		return false
-	var n: Variant = inter.get(&"focused")
-	while n != null and is_instance_valid(n):
-		if (n as Node).has_method(&"request_hand_put"):
-			n.call(&"request_hand_put", p)
-			return true
-		n = (n as Node).get_parent()
-	return false
+	if inter != null:
+		var n: Variant = inter.get(&"focused")
+		while n != null and is_instance_valid(n):
+			if (n as Node).has_method(&"request_hand_put"):
+				return n
+			n = (n as Node).get_parent()
+	if not p.has_method(&"aim_origin") or not p.has_method(&"aim_direction"):
+		return null
+	var from: Vector3 = p.call(&"aim_origin")
+	var dir: Vector3 = (p.call(&"aim_direction") as Vector3).normalized()
+	var best: Node = null
+	var best_d := INF
+	for node: Node in get_tree().get_nodes_in_group(HW_CONTAINERS):
+		var n3 := node as Node3D
+		if n3 == null or not n3.has_method(&"request_hand_put"):
+			continue
+		var to := n3.global_position + Vector3.UP * 0.15 - from
+		var along := to.dot(dir)
+		if along < 0.2 or along > 3.0:
+			continue
+		var off := (to - dir * along).length()
+		if off > 0.4 or off >= best_d:
+			continue
+		best = n3
+		best_d = off
+	return best
 
 func _local_player() -> Node:
 	var ui := get_node_or_null(^"/root/UIManager")
@@ -948,6 +1017,31 @@ func _process(delta: float) -> void:
 					Input.action_release(a)
 	if _bang_glow > 0.0:
 		_tick_glow()
+	_fight_tint_left -= delta
+	if _fight_tint_left <= 0.0:
+		_fight_tint_left = 0.15
+		_tint_fight_option()
+
+## Option « se battre » de la trahison d'un gros client : écrite en rouge dans la fenêtre de dialogue
+## (le jeu n'a pas de couleur par option ; on teinte le libellé une fois les options affichées).
+var _fight_tint_left := 0.0
+const FIGHT_RED := Color(1.0, 0.32, 0.28)
+
+func _tint_fight_option() -> void:
+	var ui := get_node_or_null(^"/root/UIManager")
+	if ui == null:
+		return
+	var win: Variant = ui.call(&"find_window", &"dialogue")
+	if win == null or not is_instance_valid(win) or not (win as CanvasItem).is_visible_in_tree():
+		return
+	var box: Variant = (win as Node).get(&"options_box")
+	if box == null or not is_instance_valid(box):
+		return
+	for b: Node in (box as Node).find_children("*", "Button", true, false):
+		if (b as Button).text == Bulk.T_OPT_FIGHT:
+			var slot := b.get_parent() as CanvasItem
+			if slot != null and slot.modulate != FIGHT_RED:
+				slot.modulate = FIGHT_RED
 
 ## Effet léger qui reste pendant tout l'effet du bang (après le gros effet du début).
 const BANG_GLOW := 0.3          # part de l'intensité du début (Amnesia ≈ 0,1, Mac 1 ≈ 0,19, Purple ≈ 0,26)

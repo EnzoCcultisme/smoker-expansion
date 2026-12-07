@@ -59,6 +59,27 @@ const JOINTS := {
 	},
 }
 
+## Vue à la 3e personne : caméra externe, en véhicule ou sur un skate.
+func _third_person_view(p) -> bool:
+	if p.has_method(&"is_third_person") and bool(p.call(&"is_third_person")):
+		return true
+	if p.has_method(&"is_in_vehicle") and bool(p.call(&"is_in_vehicle")):
+		return true
+	var sk: Variant = p.get("skate")
+	return sk != null and is_instance_valid(sk) and (sk as Node).has_method(&"is_riding") and bool((sk as Node).call(&"is_riding"))
+
+## Rotation de la caméra sans notre balancement. Le jeu (et d'autres mods) remettent parfois la
+## rotation à une valeur fixe (zéro en entrant/sortant d'un véhicule, glissade…) : sur un axe
+## qui a changé depuis notre dernière écriture, notre décalage a déjà disparu, il ne faut
+## surtout pas le retirer une 2e fois (sinon la vue reste penchée après l'effet).
+func _sway_base(cam: Camera3D) -> Vector3:
+	var r := cam.rotation
+	var base := r
+	for i in 3:
+		if absf(r[i] - _sway_last[i]) < 0.00001:
+			base[i] = r[i] - _sway_applied[i]
+	return base
+
 ## Couleurs de l'effet visuel par variété (l'écran dérive lentement entre ces trois teintes).
 const PALETTES := {
 	&"amnesia": [Color(0.86, 1.12, 0.84), Color(0.96, 1.16, 0.78), Color(0.8, 1.06, 0.92)],     # verts
@@ -91,6 +112,7 @@ var _high_strength := 0.0
 var _high_fade := 10.0
 var _time := 0.0
 var _sway_applied := Vector3.ZERO
+var _sway_last := Vector3.ZERO   # rotation de la caméra laissée par nous à l'image précédente
 var _sway_camera: Camera3D
 var _overlay_layer: CanvasLayer
 var _overlay_mat: ShaderMaterial
@@ -519,9 +541,11 @@ func _tick_mouth(delta: float) -> void:
 		if bool(p.is_local):
 			var hand: Variant = p.get("hand")
 			var aim := float(hand.call("aim_blend")) if hand != null and is_instance_valid(hand) and hand.has_method("aim_blend") else 0.0
+			# 3e personne (voiture, skate, vue externe) : seul le joint du corps reste visible
+			var show_fp := aim < AIM_HIDE and not _third_person_view(p)
 			for n: Variant in m["nodes"]:
 				if is_instance_valid(n) and (n as Node).has_meta(&"hj_fp"):
-					(n as Node3D).visible = aim < AIM_HIDE
+					(n as Node3D).visible = show_fp
 		# la braise baisse doucement jusqu'à la fin
 		var burn := clampf(float(m["left"]) / float(m["spec"]["seconds"]), 0.0, 1.0)
 		for n: Variant in m["nodes"]:
@@ -674,10 +698,10 @@ func _tick_high(p, delta: float) -> void:
 	# balancement lent : la visée suit la caméra, donc ça gêne vraiment le tir
 	var cam: Camera3D = p.get("camera") if p != null else null
 	if _sway_camera != null and _sway_camera != cam and is_instance_valid(_sway_camera):
-		_sway_camera.rotation -= _sway_applied
+		_sway_camera.rotation = _sway_base(_sway_camera)
 		_sway_applied = Vector3.ZERO
 	_sway_camera = cam
-	if cam != null:
+	if cam != null and (k > 0.0 or _sway_applied != Vector3.ZERO):
 		# houle : deux sinus lents par axe, et une amplitude qui monte et redescend
 		var t := _time * 1.6
 		var swell := 0.8 + 0.2 * sin(t * 0.23)
@@ -685,8 +709,9 @@ func _tick_high(p, delta: float) -> void:
 			(sin(t * 0.47) + 0.45 * sin(t * 0.83 + 1.1)) / 1.45 * SWAY_RAD.x,
 			(sin(t * 0.36 + 1.3) + 0.5 * sin(t * 0.71 + 0.2)) / 1.5 * SWAY_RAD.y,
 			(sin(t * 0.29 + 0.4) + 0.4 * sin(t * 0.63 + 2.0)) / 1.4 * SWAY_RAD.z) * k * swell
-		cam.rotation += off - _sway_applied
+		cam.rotation = _sway_base(cam) + off
 		_sway_applied = off
+		_sway_last = cam.rotation
 		# joint FPS (accroché à la caméra) : on rend une petite part du balancement
 		var m: Variant = _mouth.get(int(p.peer_id)) if p != null else null
 		if m != null:

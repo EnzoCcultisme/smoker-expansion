@@ -1,10 +1,10 @@
 extends "res://scripts/npc/npc.gd"
-## PNJ marchand étendu par hood_weed : graines et jar chez le jardinier, bangs au pawn shop.
+## PNJ marchand étendu par hood_weed : graines, jar et sac de sport chez le jardinier, bangs au pawn shop.
 ## (Le stock du jeu est une constante ; le serveur vérifie aussi les achats avec cette liste.)
 
 ## [objet ajouté, placé après cet objet (fin de liste sinon)]
 const SHOP_EXTRA := {
-	&"gardener": [[&"canabis_seed_mac1", &"canabis_seed"], [&"canabis_seed_purple", &"canabis_seed_mac1"], [&"hw_jar_empty", &"canabis_jar_empty"]],
+	&"gardener": [[&"canabis_seed_mac1", &"canabis_seed"], [&"canabis_seed_purple", &"canabis_seed_mac1"], [&"hw_jar_empty", &"canabis_jar_empty"], [&"hw_sportsbag_empty", &"hw_jar_empty"], [&"hw_test_grow", &"hw_sportsbag_empty"]],
 	&"pawn_vendor": [[&"hw_bang_empty", &""], [&"hw_bang2_empty", &"hw_bang_empty"], [&"hw_bigbang_empty", &"hw_bang2_empty"]],
 }
 

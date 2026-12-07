@@ -3,7 +3,7 @@
 ## Les {valeurs} sont remplies par le code (String.format) ; la traduction du jeu (HoodTranslation)
 ## reconnaît ces gabarits une fois remplis.
 
-const LOCALES := ["fr", "de", "es", "it", "pt_BR", "ru", "tr", "ja", "ko", "zh_CN", "zh_TW"]
+const LOCALES := ["fr", "de", "es", "it", "pt_BR", "ru", "tr", "ja", "ko", "zh_CN", "zh_TW", "pl"]
 
 const OPEN_ONE := "Quiet street, quick hands. One {strain} bag, {money}."
 const OPEN_MANY := "Quiet street, quick hands. {n} {strain} bags, {money}."
@@ -73,6 +73,7 @@ const TEXT := {
 		"ko": "조용한 거리, 빠른 손. {strain} 한 봉지, {money}.",
 		"zh_CN": "街上安静，手脚麻利点。{strain}一袋，{money}。",
 		"zh_TW": "街上安靜，手腳俐落點。{strain}一袋，{money}。",
+		"pl": "Cicha ulica, szybkie ręce. Jeden woreczek {strain}, {money}.",
 	},
 	"Quiet street, quick hands. {n} {strain} bags, {money}.": {
 		"fr": "Rue calme, mains rapides. {n} sachets de {strain}, {money}.",
@@ -86,6 +87,7 @@ const TEXT := {
 		"ko": "조용한 거리, 빠른 손. {strain} {n}봉지, {money}.",
 		"zh_CN": "街上安静，手脚麻利点。{strain}{n}袋，{money}。",
 		"zh_TW": "街上安靜，手腳俐落點。{strain}{n}袋，{money}。",
+		"pl": "Cicha ulica, szybkie ręce. Woreczki {strain}: {n}, {money}.",
 	},
 	"Hand over a {strain} bag ({money})": {
 		"fr": "Remettre un sachet de {strain} ({money})",
@@ -99,6 +101,7 @@ const TEXT := {
 		"ko": "{strain} 한 봉지 건네기 ({money})",
 		"zh_CN": "交出一袋{strain}（{money}）",
 		"zh_TW": "交出一袋{strain}（{money}）",
+		"pl": "Przekaż woreczek {strain} ({money})",
 	},
 	"Hand over {n} {strain} bags ({money})": {
 		"fr": "Remettre {n} sachets de {strain} ({money})",
@@ -112,6 +115,7 @@ const TEXT := {
 		"ko": "{strain} {n}봉지 건네기 ({money})",
 		"zh_CN": "交出{n}袋{strain}（{money}）",
 		"zh_TW": "交出{n}袋{strain}（{money}）",
+		"pl": "Przekaż woreczki {strain}: {n} ({money})",
 	},
 	"You're empty. Come back with a {strain} bag.": {
 		"fr": "T'as rien. Reviens avec un sachet de {strain}.",
@@ -125,6 +129,7 @@ const TEXT := {
 		"ko": "빈손이네. {strain} 한 봉지 가지고 다시 와.",
 		"zh_CN": "你什么都没带。带一袋{strain}再来。",
 		"zh_TW": "你什麼都沒帶。帶一袋{strain}再來。",
+		"pl": "Nic nie masz. Wróć z woreczkiem {strain}.",
 	},
 	"You're short. Come back with {n} {strain} bags.": {
 		"fr": "Il en manque. Reviens avec {n} sachets de {strain}.",
@@ -138,6 +143,7 @@ const TEXT := {
 		"ko": "모자라. {strain} {n}봉지 가지고 다시 와.",
 		"zh_CN": "不够。带{n}袋{strain}再来。",
 		"zh_TW": "不夠。帶{n}袋{strain}再來。",
+		"pl": "Brakuje ci. Wróć z woreczkami {strain}: {n}.",
 	},
 	"Offer a {strain} joint": {
 		"fr": "Offrir un joint de {strain}",
@@ -151,6 +157,7 @@ const TEXT := {
 		"ko": "{strain} 조인트 권하기",
 		"zh_CN": "递上一根{strain}卷烟",
 		"zh_TW": "遞上一根{strain}捲菸",
+		"pl": "Poczęstuj jointem {strain}",
 	},
 	"Respect. I won't forget that.": {
 		"fr": "Respect. J'oublierai pas.",
@@ -164,6 +171,7 @@ const TEXT := {
 		"ko": "고맙다. 잊지 않을게.",
 		"zh_CN": "够意思。我记住了。",
 		"zh_TW": "夠意思。我記住了。",
+		"pl": "Szacun. Nie zapomnę tego.",
 	},
 	"{strain}? Now we're talking. Bring me that next time.": {
 		"fr": "{strain} ? Là, on parle. La prochaine fois, c'est ça que tu m'apportes.",
@@ -177,6 +185,7 @@ const TEXT := {
 		"ko": "{strain}? 이제야 말이 통하네. 다음엔 그걸로 가져와.",
 		"zh_CN": "{strain}？这才对嘛。下次就带这个。",
 		"zh_TW": "{strain}？這才對嘛。下次就帶這個。",
+		"pl": "{strain}? No to rozumiem. Przynieś mi to następnym razem.",
 	},
 	"One's enough. Let's do business.": {
 		"fr": "Un, ça suffit. On fait affaire.",
@@ -190,6 +199,7 @@ const TEXT := {
 		"ko": "하나면 충분해. 거래나 하자.",
 		"zh_CN": "一根就够了。谈正事吧。",
 		"zh_TW": "一根就夠了。談正事吧。",
+		"pl": "Jeden wystarczy. Pogadajmy o interesach.",
 	},
 	"Good stuff. Want more buyers? Offer a joint to people on the street. Some will take your number, most will pass, and some will call the cops. Pick who you ask.": {
 		"fr": "Bonne came. Tu veux plus d'acheteurs ? Offre un joint aux gens dans la rue. Certains prendront ton numéro, la plupart passeront leur chemin, et d'autres appelleront les flics. Choisis bien à qui tu demandes.",
@@ -203,6 +213,7 @@ const TEXT := {
 		"ko": "물건 좋네. 손님 더 원해? 길거리 사람들한테 조인트를 권해 봐. 번호를 받아 가는 사람도 있고, 대부분은 그냥 지나가고, 짭새를 부르는 놈도 있어. 누구한테 물어볼지 잘 골라.",
 		"zh_CN": "货不错。想要更多买家？在街上请路人抽根卷烟。有人会留你的号码，大多数人会走开，也有人会报警。挑好问谁。",
 		"zh_TW": "貨不錯。想要更多買家？在街上請路人抽根捲菸。有人會留你的號碼，大多數人會走開，也有人會報警。挑好問誰。",
+		"pl": "Dobry towar. Chcesz więcej klientów? Częstuj ludzi na ulicy jointem. Niektórzy wezmą twój numer, większość odmówi, a niektórzy zadzwonią po gliny. Uważaj, kogo pytasz.",
 	},
 	"Not bad at all. Take my number.": {
 		"fr": "Pas mal du tout. Prends mon numéro.",
@@ -216,6 +227,7 @@ const TEXT := {
 		"ko": "꽤 괜찮은데. 내 번호 가져가.",
 		"zh_CN": "还不赖。留个号码吧。",
 		"zh_TW": "還不賴。留個號碼吧。",
+		"pl": "Całkiem niezłe. Weź mój numer.",
 	},
 	"Smooth. Text me when you've got more.": {
 		"fr": "Tranquille. Écris-moi quand t'en as d'autre.",
@@ -229,6 +241,7 @@ const TEXT := {
 		"ko": "부드럽네. 더 생기면 문자해.",
 		"zh_CN": "挺顺的。有货了发短信给我。",
 		"zh_TW": "挺順的。有貨了傳訊息給我。",
+		"pl": "Gładko wchodzi. Napisz, jak będziesz miał więcej.",
 	},
 	"Thanks for the joint. Still not buying.": {
 		"fr": "Merci pour le joint. J'achète quand même pas.",
@@ -242,6 +255,7 @@ const TEXT := {
 		"ko": "조인트는 고마워. 그래도 안 살래.",
 		"zh_CN": "谢谢你的卷烟。不过我不买。",
 		"zh_TW": "謝謝你的捲菸。不過我不買。",
+		"pl": "Dzięki za jointa. Ale nie kupuję.",
 	},
 	"Nice try. Not my thing.": {
 		"fr": "Bien essayé. C'est pas mon truc.",
@@ -255,6 +269,7 @@ const TEXT := {
 		"ko": "시도는 좋았어. 내 취향은 아니야.",
 		"zh_CN": "想得美。我不好这口。",
 		"zh_TW": "想得美。我不好這口。",
+		"pl": "Niezła próba. To nie dla mnie.",
 	},
 	"You're dealing? I'm calling the cops!": {
 		"fr": "Tu deales ? J'appelle les flics !",
@@ -268,6 +283,7 @@ const TEXT := {
 		"ko": "약 파는 거야? 경찰 부른다!",
 		"zh_CN": "你在贩毒？我要报警！",
 		"zh_TW": "你在販毒？我要報警！",
+		"pl": "Dilujesz? Dzwonię po gliny!",
 	},
 	"Get away from me. Police!": {
 		"fr": "Dégage de là. Police !",
@@ -281,6 +297,7 @@ const TEXT := {
 		"ko": "저리 가. 경찰!",
 		"zh_CN": "离我远点。警察！",
 		"zh_TW": "離我遠點。警察！",
+		"pl": "Odczep się ode mnie. Policja!",
 	},
 	"{who} got tired of waiting. Loyalty down.": {
 		"fr": "{who} en a eu marre d'attendre. Fidélité en baisse.",
@@ -294,6 +311,7 @@ const TEXT := {
 		"ko": "{who}이(가) 기다리다 지쳤다. 충성도 하락.",
 		"zh_CN": "{who}等得不耐烦了。忠诚度下降。",
 		"zh_TW": "{who}等得不耐煩了。忠誠度下降。",
+		"pl": "{who} ma dość czekania. Lojalność spada.",
 	},
 	"New contact in Messages: {who}.": {
 		"fr": "Nouveau contact dans Messages : {who}.",
@@ -307,6 +325,7 @@ const TEXT := {
 		"ko": "메시지에 새 연락처: {who}.",
 		"zh_CN": "“短信”里有了新联系人：{who}。",
 		"zh_TW": "「訊息」裡有了新聯絡人：{who}。",
+		"pl": "Nowy kontakt w Wiadomościach: {who}.",
 	},
 	"New buyer: {who} ({strain}). Text them from Messages.": {
 		"fr": "Nouvel acheteur : {who} ({strain}). Écris-lui depuis Messages.",
@@ -320,6 +339,7 @@ const TEXT := {
 		"ko": "새 구매자: {who} ({strain}). 메시지로 연락해.",
 		"zh_CN": "新买家：{who}（{strain}）。用“短信”联系。",
 		"zh_TW": "新買家：{who}（{strain}）。用「訊息」聯絡。",
+		"pl": "Nowy klient: {who} ({strain}). Napisz do niego w Wiadomościach.",
 	},
 	"{who} trusts you more. Loyalty up.": {
 		"fr": "{who} te fait plus confiance. Fidélité en hausse.",
@@ -333,6 +353,7 @@ const TEXT := {
 		"ko": "{who}이(가) 너를 더 믿는다. 충성도 상승.",
 		"zh_CN": "{who}更信任你了。忠诚度上升。",
 		"zh_TW": "{who}更信任你了。忠誠度上升。",
+		"pl": "{who} ufa ci bardziej. Lojalność rośnie.",
 	},
 	"{who} already ordered today.": {
 		"fr": "{who} a déjà commandé aujourd'hui.",
@@ -346,6 +367,7 @@ const TEXT := {
 		"ko": "{who}은(는) 오늘 이미 주문했다.",
 		"zh_CN": "{who}今天已经下过单了。",
 		"zh_TW": "{who}今天已經下過單了。",
+		"pl": "{who} już dziś zamówił.",
 	},
 	"TOMORROW": {
 		"fr": "DEMAIN",
@@ -359,6 +381,7 @@ const TEXT := {
 		"ko": "내일",
 		"zh_CN": "明天",
 		"zh_TW": "明天",
+		"pl": "JUTRO",
 	},
 	"Strain": {
 		"fr": "Variété",
@@ -372,6 +395,7 @@ const TEXT := {
 		"ko": "품종",
 		"zh_CN": "品种",
 		"zh_TW": "品種",
+		"pl": "Odmiana",
 	},
 	"Loyalty": {
 		"fr": "Fidélité",
@@ -385,6 +409,7 @@ const TEXT := {
 		"ko": "충성도",
 		"zh_CN": "忠诚度",
 		"zh_TW": "忠誠度",
+		"pl": "Lojalność",
 	},
 	"Orders today": {
 		"fr": "Commandes du jour",
@@ -398,6 +423,7 @@ const TEXT := {
 		"ko": "오늘 주문",
 		"zh_CN": "今日订单",
 		"zh_TW": "今日訂單",
+		"pl": "Zamówienia dziś",
 	},
 	"Offer joints to people on the street to find buyers. Careful, some call the cops.": {
 		"fr": "Offre des joints aux gens dans la rue pour trouver des acheteurs. Attention, certains appellent les flics.",
@@ -411,6 +437,7 @@ const TEXT := {
 		"ko": "길거리 사람들에게 조인트를 권해서 구매자를 찾아. 조심해, 경찰을 부르는 사람도 있어.",
 		"zh_CN": "在街上请路人抽卷烟来找买家。小心，有人会报警。",
 		"zh_TW": "在街上請路人抽捲菸來找買家。小心，有人會報警。",
+		"pl": "Częstuj ludzi na ulicy jointem, żeby znaleźć klientów. Uwaga, niektórzy dzwonią po gliny.",
 	},
 	"per bag": {
 		"fr": "le sachet",
@@ -424,6 +451,7 @@ const TEXT := {
 		"ko": "봉지당",
 		"zh_CN": "每袋",
 		"zh_TW": "每袋",
+		"pl": "za woreczek",
 	},
 	"No more orders today. Text again tomorrow.": {
 		"fr": "Plus de commande aujourd'hui. Réécris demain.",
@@ -437,6 +465,7 @@ const TEXT := {
 		"ko": "오늘은 더 이상 주문이 없어. 내일 다시 문자해.",
 		"zh_CN": "今天没有更多订单了。明天再联系。",
 		"zh_TW": "今天沒有更多訂單了。明天再聯絡。",
+		"pl": "Na dziś koniec zamówień. Napisz jutro.",
 	},
 	"You have no {strain} bag": {
 		"fr": "T'as aucun sachet de {strain}",
@@ -450,6 +479,7 @@ const TEXT := {
 		"ko": "{strain} 봉지가 없다",
 		"zh_CN": "你没有{strain}袋装货",
 		"zh_TW": "你沒有{strain}袋裝貨",
+		"pl": "Nie masz woreczka {strain}",
 	},
 	"You have {n} {strain} bag": {
 		"fr": "T'as {n} sachet de {strain}",
@@ -463,6 +493,7 @@ const TEXT := {
 		"ko": "{strain} 봉지 {n}개 있음",
 		"zh_CN": "你有{n}袋{strain}",
 		"zh_TW": "你有{n}袋{strain}",
+		"pl": "Masz woreczki {strain}: {n}",
 	},
 	"You have {n} {strain} bags": {
 		"fr": "T'as {n} sachets de {strain}",
@@ -476,6 +507,7 @@ const TEXT := {
 		"ko": "{strain} 봉지 {n}개 있음",
 		"zh_CN": "你有{n}袋{strain}",
 		"zh_TW": "你有{n}袋{strain}",
+		"pl": "Masz woreczki {strain}: {n}",
 	},
 	"Bring a {strain} bag to {who}. {h}h left.": {
 		"fr": "Apporte un sachet de {strain} à {who}. Il reste {h} h.",
@@ -489,6 +521,7 @@ const TEXT := {
 		"ko": "{who}에게 {strain} 한 봉지를 가져가. {h}시간 남음.",
 		"zh_CN": "把一袋{strain}带给{who}。还剩{h}小时。",
 		"zh_TW": "把一袋{strain}帶給{who}。還剩{h}小時。",
+		"pl": "Zanieś woreczek {strain} do: {who}. Zostało {h} godz.",
 	},
 	"Bring {n} {strain} bags to {who}. {h}h left.": {
 		"fr": "Apporte {n} sachets de {strain} à {who}. Il reste {h} h.",
@@ -502,6 +535,7 @@ const TEXT := {
 		"ko": "{who}에게 {strain} {n}봉지를 가져가. {h}시간 남음.",
 		"zh_CN": "把{n}袋{strain}带给{who}。还剩{h}小时。",
 		"zh_TW": "把{n}袋{strain}帶給{who}。還剩{h}小時。",
+		"pl": "Zanieś woreczki {strain} ({n}) do: {who}. Zostało {h} godz.",
 	},
 	"Quiet street, quick hands. A full {strain} jar, {money}.": {
 		"fr": "Rue calme, mains rapides. Un bocal plein de {strain}, {money}.",
@@ -515,6 +549,7 @@ const TEXT := {
 		"ko": "조용한 거리, 빠른 손. 꽉 찬 {strain} 병 하나, {money}.",
 		"zh_CN": "街上安静，手脚麻利点。满满一罐{strain}，{money}。",
 		"zh_TW": "街上安靜，手腳俐落點。滿滿一罐{strain}，{money}。",
+		"pl": "Cicha ulica, szybkie ręce. Pełny słoik {strain}, {money}.",
 	},
 	"Hand over a full {strain} jar ({money})": {
 		"fr": "Remettre un bocal plein de {strain} ({money})",
@@ -528,6 +563,7 @@ const TEXT := {
 		"ko": "꽉 찬 {strain} 병 건네기 ({money})",
 		"zh_CN": "交出满满一罐{strain}（{money}）",
 		"zh_TW": "交出滿滿一罐{strain}（{money}）",
+		"pl": "Przekaż pełny słoik {strain} ({money})",
 	},
 	"You're empty. Come back with a full {strain} jar.": {
 		"fr": "T'as rien. Reviens avec un bocal plein de {strain}.",
@@ -541,6 +577,7 @@ const TEXT := {
 		"ko": "빈손이네. 꽉 찬 {strain} 병을 가지고 와.",
 		"zh_CN": "你两手空空。带满满一罐{strain}再来。",
 		"zh_TW": "你兩手空空。帶滿滿一罐{strain}再來。",
+		"pl": "Nic nie masz. Wróć z pełnym słoikiem {strain}.",
 	},
 	"Bring a full {strain} jar to {who}. {h}h left.": {
 		"fr": "Apporte un bocal plein de {strain} à {who}. Il reste {h} h.",
@@ -554,6 +591,7 @@ const TEXT := {
 		"ko": "{who}에게 꽉 찬 {strain} 병을 가져가. {h}시간 남음.",
 		"zh_CN": "把满满一罐{strain}带给{who}。还剩{h}小时。",
 		"zh_TW": "把滿滿一罐{strain}帶給{who}。還剩{h}小時。",
+		"pl": "Zanieś pełny słoik {strain} do: {who}. Zostało {h} godz.",
 	},
 	"Wants": {
 		"fr": "Commande",
@@ -567,6 +605,7 @@ const TEXT := {
 		"ko": "주문",
 		"zh_CN": "订单",
 		"zh_TW": "訂單",
+		"pl": "Chce",
 	},
 	"1 {strain} bag": {
 		"fr": "1 sachet de {strain}",
@@ -580,6 +619,7 @@ const TEXT := {
 		"ko": "{strain} 1봉지",
 		"zh_CN": "{strain} 1袋",
 		"zh_TW": "{strain} 1袋",
+		"pl": "1 woreczek {strain}",
 	},
 	"{n} {strain} bags": {
 		"fr": "{n} sachets de {strain}",
@@ -593,6 +633,7 @@ const TEXT := {
 		"ko": "{strain} {n}봉지",
 		"zh_CN": "{strain} {n}袋",
 		"zh_TW": "{strain} {n}袋",
+		"pl": "Woreczki {strain}: {n}",
 	},
 	"1 full {strain} jar": {
 		"fr": "1 bocal plein de {strain}",
@@ -606,6 +647,7 @@ const TEXT := {
 		"ko": "꽉 찬 {strain} 병 1개",
 		"zh_CN": "满罐{strain} 1罐",
 		"zh_TW": "滿罐{strain} 1罐",
+		"pl": "1 pełny słoik {strain}",
 	},
 	"full jar (15 g)": {
 		"fr": "bocal plein (15 g)",
@@ -619,6 +661,7 @@ const TEXT := {
 		"ko": "꽉 찬 병 (15 g)",
 		"zh_CN": "满罐（15 克）",
 		"zh_TW": "滿罐（15 克）",
+		"pl": "pełny słoik (15 g)",
 	},
 	"You don't have a full {strain} jar": {
 		"fr": "Tu n'as pas de bocal plein de {strain}",
@@ -632,6 +675,7 @@ const TEXT := {
 		"ko": "꽉 찬 {strain} 병이 없어",
 		"zh_CN": "你没有满罐的{strain}",
 		"zh_TW": "你沒有滿罐的{strain}",
+		"pl": "Nie masz pełnego słoika {strain}",
 	},
 	"Quiet street, quick hands. One {a} bag and one {b} bag, {money}.": {
 		"fr": "Rue calme, mains rapides. Un sachet de {a} et un sachet de {b}, {money}.",
@@ -645,6 +689,7 @@ const TEXT := {
 		"ko": "조용한 거리, 빠른 손. {a} 한 봉지랑 {b} 한 봉지, {money}.",
 		"zh_CN": "街上安静，手脚麻利点。{a}一袋，{b}一袋，{money}。",
 		"zh_TW": "街上安靜，手腳俐落點。{a}一袋，{b}一袋，{money}。",
+		"pl": "Cicha ulica, szybkie ręce. Jeden woreczek {a} i jeden {b}, {money}.",
 	},
 	"Hand over one {a} bag and one {b} bag ({money})": {
 		"fr": "Remettre un sachet de {a} et un sachet de {b} ({money})",
@@ -658,6 +703,7 @@ const TEXT := {
 		"ko": "{a} 한 봉지와 {b} 한 봉지 건네기 ({money})",
 		"zh_CN": "交出一袋{a}和一袋{b}（{money}）",
 		"zh_TW": "交出一袋{a}和一袋{b}（{money}）",
+		"pl": "Przekaż jeden woreczek {a} i jeden {b} ({money})",
 	},
 	"You're short. Come back with one {a} bag and one {b} bag.": {
 		"fr": "Il manque quelque chose. Reviens avec un sachet de {a} et un sachet de {b}.",
@@ -671,6 +717,7 @@ const TEXT := {
 		"ko": "모자라. {a} 한 봉지와 {b} 한 봉지를 가지고 와.",
 		"zh_CN": "还差点。带一袋{a}和一袋{b}再来。",
 		"zh_TW": "還差點。帶一袋{a}和一袋{b}再來。",
+		"pl": "Brakuje ci. Wróć z jednym woreczkiem {a} i jednym {b}.",
 	},
 	"Bring one {a} bag and one {b} bag to {who}. {h}h left.": {
 		"fr": "Apporte un sachet de {a} et un sachet de {b} à {who}. Il reste {h} h.",
@@ -684,6 +731,7 @@ const TEXT := {
 		"ko": "{who}에게 {a} 한 봉지와 {b} 한 봉지를 가져가. {h}시간 남음.",
 		"zh_CN": "把一袋{a}和一袋{b}带给{who}。还剩{h}小时。",
 		"zh_TW": "把一袋{a}和一袋{b}帶給{who}。還剩{h}小時。",
+		"pl": "Zanieś jeden woreczek {a} i jeden {b} do: {who}. Zostało {h} godz.",
 	},
 	"1 {a} bag + 1 {b} bag": {
 		"fr": "1 sachet de {a} + 1 sachet de {b}",
@@ -697,6 +745,7 @@ const TEXT := {
 		"ko": "{a} 1봉지 + {b} 1봉지",
 		"zh_CN": "{a} 1袋 + {b} 1袋",
 		"zh_TW": "{a} 1袋 + {b} 1袋",
+		"pl": "1 woreczek {a} + 1 woreczek {b}",
 	},
 	"You don't have what {who} wants": {
 		"fr": "Tu n'as pas ce que {who} veut",
@@ -710,5 +759,6 @@ const TEXT := {
 		"ko": "{who}이(가) 원하는 걸 안 가지고 있어",
 		"zh_CN": "你没有{who}要的东西",
 		"zh_TW": "你沒有{who}要的東西",
+		"pl": "Nie masz tego, czego chce {who}",
 	},
 }

@@ -5,13 +5,13 @@ Two mods for **HOOD**, made for [HOOD Mod Loader](https://github.com/Imaakaw/HOO
 | Mod | Zip | What it adds |
 |---|---|---|
 | Smoker Expansion : Smoke | `hood_joints.zip` | Rolling tray and joints (Amnesia, Mac 1, Purple Cream) with their own effects. |
-| Smoker Expansion : Grow & Sell | `hood_weed.zip` | New strains, bags, jars, large bags, bangs and a new weed economy. **Requires Smoke.** |
+| Smoker Expansion : Grow & Sell | `hood_weed.zip` | New strains, bags, jars, large bags, sports bags, bangs, a new weed economy and bulk buyers. **Requires Smoke.** |
 
-Tested on HOOD 0.14.34 with HOOD Mod Loader 0.9.9.
+Current version: **v1.1.0-beta** (Grow & Sell 1.1.0, Smoke 1.0.1). Tested on HOOD 0.14.35 with HOOD Mod Loader 0.9.9.
 
 ## Install
 1. Install HOOD Mod Loader (latest release from Imaakaw's GitHub).
-2. Download **[hood_joints.zip](https://github.com/EnzoCcultisme/smoker-expansion/releases/download/v1.0.0-beta/hood_joints.zip)** and **[hood_weed.zip](https://github.com/EnzoCcultisme/smoker-expansion/releases/download/v1.0.0-beta/hood_weed.zip)**, or from the [Releases](https://github.com/EnzoCcultisme/smoker-expansion/releases) page.
+2. Download **[hood_joints.zip](https://github.com/EnzoCcultisme/smoker-expansion/releases/download/v1.1.0-beta/hood_joints.zip)** and **[hood_weed.zip](https://github.com/EnzoCcultisme/smoker-expansion/releases/download/v1.1.0-beta/hood_weed.zip)**, or from the [Releases](https://github.com/EnzoCcultisme/smoker-expansion/releases) page.
 3. Put both zips in `HOOD\mods` **without unzipping them**.
 
 > [!WARNING]
@@ -19,19 +19,43 @@ Tested on HOOD 0.14.34 with HOOD Mod Loader 0.9.9.
 
 4. Launch the game. Both mods show up in the MODS menu.
 
-Always close the game before adding, replacing or removing the zips.
+Always close the game before adding, replacing or removing the zips. To update, close the game and replace both zips with the new ones.
 
-## How to fill a bag
+## How to fill your bags
 
 > [!IMPORTANT]
-> The game's native packaging table is **disabled**. Bags are now filled from a **Jar** or a **Large Bag** placed in your home.
+> The game's packaging table is **disabled**. You fill everything by hand: aim at a placed container, then **left click** to put weed in, **right click** to take it out.
 
-1. **Get a container**: buy a **Jar** (15 g) from the Gardener, or craft a **Large Bag** (50 g) at the workbench.
-2. **Put your dried buds in it**: hold the dried buds and **left-click** the Jar / Large Bag (or press **E** on it and drop them in). One strain per container.
-3. **Get Empty Bags**: from the Gardener, or craft them at the workbench (2 plastic shards).
-4. **Fill**: hold an **Empty Bag** and **left-click** the Jar / Large Bag. It takes **5 dried buds** and the full bag goes into your pockets.
+| Container | Holds | Where to get it |
+|---|---|---|
+| Empty Bag | 5 g | Gardener, or workbench (2 plastic shards) |
+| Jar | 15 g | Gardener |
+| Large Bag | 50 g | Workbench (4 plastic shards) |
+| Sports Bag | 100 g | Gardener, $700 (it drops on the ground in front of you) |
+
+1 dried bud = 1 g. A container holds only one strain.
+
+### Bags (5 g)
+1. **Place** a Jar or a Large Bag in your home.
+2. **Fill it**: hold dried buds and **left-click** it (or press **E** on it and drop them in).
+3. **Bag it**: hold an **Empty Bag** and **left-click** the Jar / Large Bag. It takes **5 g** and the full bag goes into your pockets.
 
 To empty a full bag back into a container, hold it and left-click the container.
+
+### Jars and Large Bags
+Hold a Jar or a Large Bag from your pockets and aim at a **placed** Jar or Large Bag:
+- **Left click**: pours what you hold into the placed one.
+- **Right click**: fills what you hold from the placed one, as much as it can take.
+
+This is how you fill a **full Jar** or a **full Large Bag** to sell to a client.
+
+### Sports Bag (for bulk buyers)
+The Sports Bag does not go in your pockets: you carry it in your hands like the money bag, and it fits in vehicle trunks. Put it down, then aim at it:
+- **Left click** with dried buds, a full bag, a Jar or a Large Bag: pours them into the Sports Bag.
+- **Left click** with an Empty Bag: takes 5 g out into the bag.
+- **Right click** with an Empty Bag, a Jar or a Large Bag: fills it from the Sports Bag.
+
+Its look changes as it fills. A bulk buyer only accepts a **full** Sports Bag (100 g) of the strain they ordered.
 
 ## Before you play
 - The game's packaging table is disabled (bags are filled from jars and large bags). Anything left in it is lost.
@@ -47,9 +71,12 @@ To empty a full bag back into a container, hold it and left-click the container.
 > The selling price of weed has dropped significantly, you should produce better-quality products and take good care of your client if you want to make as much money as before.
 
 - **Strains**: Amnesia (base), Mac 1 and Purple Cream. Amnesia is available from the start; unlock Mac 1 and Purple Cream in the GROWING column of the perks planner. Seeds at the gardener.
-- **Storage**: Empty Bag (5 g), Jar (15 g), Large Bag (50 g). Jars and large bags can be placed and filled. One strain per container.
+- **Storage**: Empty Bag (5 g), Jar (15 g), Large Bag (50 g), Sports Bag (100 g). Jars and large bags can be placed and filled. One strain per container. See [How to fill your bags](#how-to-fill-your-bags).
 - **Bangs**: Bang, Bubble Bang (6 g, 4 min effect) and Large Bang (10 g, 8 min effect), sold at the pawn shop. Hold E to take a hit.
-- **Economy**: offer a joint to a passer-by to recruit a client (or get the cops called). Clients order through the phone, pay depending on strain and loyalty, and can order 2 bags or a full jar when they trust you. Give them a joint of another strain and they start buying it too.
+- **Economy**: offer a joint to a passer-by to recruit a client (or get the cops called). Clients order through the phone, pay depending on strain and loyalty, and can order 2 bags or a full jar when they trust you. Give them a joint of another strain and they start buying it too. You can accept an order without having the weed on you.
+- **Bulk buyers**: every 30 deliveries, a bulk buyer may call you (up to 3, marked BULK QUANTITY in Messages). They want a full Large Bag at first, then Sports Bags, at 20% below street price. You meet them on a parking lot: a black van, 4 armed guards and the buyer in a suit. Hand over a Large Bag in person; load Sports Bags into the van, then talk to the buyer. Loyalty goes up every 5 deliveries (better prices, less risk).
+  - A deal can go wrong: the buyer may betray you (never at the first meeting), and the police may show up after the exchange.
+  - Attacking the guards, the buyer or the van turns everyone hostile and costs 2 loyalty. If the buyer dies, you lose the contact.
 
 ## Build from source
 Each folder (`hood_joints/`, `hood_weed/`) mirrors `res://` once mounted.
