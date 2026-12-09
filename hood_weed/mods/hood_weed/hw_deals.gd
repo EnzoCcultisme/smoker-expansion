@@ -751,8 +751,12 @@ func _hw_bulk_keep_scene() -> void:
 func _hw_prune_clients(van: Node3D) -> void:
 	var keep: Variant = _hw_scene.get("client")
 	for node: Node in get_tree().get_nodes_in_group(Npc.GROUP):
-		var ours := node.has_meta(&"hw_bulk_client") or String(node.get(&"client_id")).begins_with("hw_b_")
-		if node == keep or not ours or node.has_meta(&"hw_hostile") or node.is_queued_for_deletion():
+		# d'autres mods peuvent mettre dans ce groupe des PNJ sans client_id (null) : on vérifie le type
+		if node == keep or not (node is Node3D) or node.is_queued_for_deletion() or node.has_meta(&"hw_hostile"):
+			continue
+		var cid: Variant = node.get(&"client_id")
+		var ours := node.has_meta(&"hw_bulk_client") or ((cid is String or cid is StringName) and String(cid).begins_with("hw_b_"))
+		if not ours:
 			continue
 		if (node as Node3D).global_position.distance_to(van.global_position) < 25.0:
 			print("[hood_weed] gros client : doublon retiré (", node.name, ")")
