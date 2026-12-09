@@ -1,23 +1,28 @@
 # Smoker Expansion (beta)
 
-Two mods for **HOOD**, made for [HOOD Mod Loader](https://github.com/Imaakaw/HOOD-Mod-Loader) by Imaakaw.
+Two mods for **HOOD**. Since HOOD 0.14.38 the game loads them itself: no extra mod loader needed.
 
 | Mod | Zip | What it adds |
 |---|---|---|
 | Smoker Expansion : Smoke | `hood_joints.zip` | Rolling tray and joints (Amnesia, Mac 1, Purple Cream) with their own effects. |
 | Smoker Expansion : Grow & Sell | `hood_weed.zip` | New strains, bags, jars, large bags, sports bags, bangs, a new weed economy and bulk buyers. **Requires Smoke.** |
 
-Current version: **v1.1.0-beta** (Grow & Sell 1.1.0, Smoke 1.0.1). Tested on HOOD 0.14.35 with HOOD Mod Loader 0.9.9.
+Current version: **v1.1.2-beta** (Grow & Sell 1.1.2, Smoke 1.0.1). Loads with the game's own mod loader (HOOD 0.14.38).
+
+> [!NOTE]
+> The same content is also on the Steam Workshop as one mod, **Smoker Expansion**. Use **either** the Workshop version **or** these two zips, not both. If both are on, the Workshop version stays off and the zips run.
 
 ## Install
-1. Install HOOD Mod Loader (latest release from Imaakaw's GitHub).
-2. Download **[hood_joints.zip](https://github.com/EnzoCcultisme/smoker-expansion/releases/download/v1.1.0-beta/hood_joints.zip)** and **[hood_weed.zip](https://github.com/EnzoCcultisme/smoker-expansion/releases/download/v1.1.0-beta/hood_weed.zip)**, or from the [Releases](https://github.com/EnzoCcultisme/smoker-expansion/releases) page.
+1. Close the game.
+2. Download **[hood_joints.zip](https://github.com/EnzoCcultisme/smoker-expansion/releases/download/v1.1.2-beta/hood_joints.zip)** and **[hood_weed.zip](https://github.com/EnzoCcultisme/smoker-expansion/releases/download/v1.1.2-beta/hood_weed.zip)**, or from the [Releases](https://github.com/EnzoCcultisme/smoker-expansion/releases) page.
 3. Put both zips in `HOOD\mods` **without unzipping them**.
 
 > [!WARNING]
 > Download the two zips listed above, **not** the green **Code → Download ZIP** button or the "Source code" files of the release. Those contain the source code and will fail to load ("cannot compile ... mod_main.gd"). Your `HOOD\mods` folder should only contain `hood_joints.zip` and `hood_weed.zip`.
 
-4. Launch the game. Both mods show up in the MODS menu.
+4. Launch the game, open **MODS** on the title screen and turn both mods on (the game asks you to confirm because they contain code). Restart the game when it asks.
+
+If you used HOOD Mod Loader (Imaakaw) before, remove its `override.cfg` from the game folder: the game runs these zips itself now and tells you about it on the title screen.
 
 Always close the game before adding, replacing or removing the zips. To update, close the game and replace both zips with the new ones.
 
