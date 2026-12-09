@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 (beta) - 2026-12-09
+Grow & Sell 1.1.2 only (Smoke stays 1.0.1). Loads with the game's own mod loader (HOOD 0.14.38): HOOD Mod Loader is no longer needed.
+- Fixed: with the game's own mod loader, Grow & Sell didn't find Smoke, so smoking a bang had no visual effect.
+
 ## 1.1.1 (beta) - 2026-12-09
 Grow & Sell 1.1.1 only (Smoke stays 1.0.1), for HOOD Mod Loader 0.9.9.
 - Fixed: during a bulk deal, the log filled up with "Invalid call. Nonexistent 'String' constructor" errors in `_hw_prune_clients` (hw_deals.gd) as soon as a regular NPC was around. The check that removes a duplicate buyer near the van now works.

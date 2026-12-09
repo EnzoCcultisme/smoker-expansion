@@ -1526,12 +1526,13 @@ func _cyl(root: Node3D, top: float, bottom: float, h: float, pos: Vector3, rot_d
 	mi.rotation_degrees = rot_deg
 	root.add_child(mi)
 
-## Nœud du mod hood_joints : « hood_joints » avec notre loader, « Mod_hood_joints » avec HOOD Mod Loader.
+## Nœud du mod hood_joints : « hood_joints » avec notre loader, « Mod_hood_joints » avec HOOD Mod Loader,
+## « Entry_hood_joints » avec le loader officiel du jeu (HOOD 0.14.38+).
 func _joints_node() -> Node:
 	var p := get_parent()
 	if p == null:
 		return null
-	for n: String in ["hood_joints", "Mod_hood_joints"]:
+	for n: String in ["hood_joints", "Mod_hood_joints", "Entry_hood_joints"]:
 		var j := p.get_node_or_null(NodePath(n))
 		if j != null:
 			return j
