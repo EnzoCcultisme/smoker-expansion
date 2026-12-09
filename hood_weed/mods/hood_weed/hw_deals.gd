@@ -751,7 +751,7 @@ func _hw_bulk_keep_scene() -> void:
 func _hw_prune_clients(van: Node3D) -> void:
 	var keep: Variant = _hw_scene.get("client")
 	for node: Node in get_tree().get_nodes_in_group(Npc.GROUP):
-		# d'autres mods peuvent mettre dans ce groupe des PNJ sans client_id (null) : on vérifie le type
+		# seuls les clients weed ont client_id : les autres PNJ (passants, vendeurs, autres mods) renvoient null
 		if node == keep or not (node is Node3D) or node.is_queued_for_deletion() or node.has_meta(&"hw_hostile"):
 			continue
 		var cid: Variant = node.get(&"client_id")
